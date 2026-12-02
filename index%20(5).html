@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#24070f">
+  <meta name="description" content="Una carta y un poemario dedicados a Natasha, con todo el cariño de Ray.">
+  <title>Para Natasha · De Ray</title>
+  <style>
+    :root {
+      --night: #17050b;
+      --wine: #310914;
+      --burgundy: #4a0b1c;
+      --red: #d71945;
+      --pink: #ff6b91;
+      --rose: #ffc0d0;
+      --paper: #f8eee7;
+      --ink: #512532;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #fff0f3;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(139, 16, 48, .32), transparent 44%),
+        radial-gradient(ellipse at 10% 85%, rgba(115, 8, 35, .22), transparent 38%),
+        linear-gradient(145deg, #100308, #260711 52%, #120309);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background-image: radial-gradient(#ffb5c8 0.7px, transparent .9px);
+      background-size: 47px 47px;
+      mask-image: linear-gradient(to bottom, black, transparent 90%);
+    }
+    .screen { display: none; min-height: 100vh; padding: 28px 20px 70px; animation: appear .7s ease both; }
+    .screen.active { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .cover {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 34px 18px;
+    }
+    .cover-inner { width: min(720px, 100%); position: relative; z-index: 1; }
+    .eyebrow {
+      color: #ff9bb4;
+      text-transform: uppercase;
+      letter-spacing: .34em;
+      font: 600 .72rem/1.5 Georgia, serif;
+      margin-bottom: 20px;
+    }
+    h1, .script {
+      font-family: "Segoe Script", "Brush Script MT", "URW Chancery L", cursive;
+      font-weight: 500;
+    }
+    h1 {
+      font-size: clamp(3.4rem, 11vw, 7rem);
+      line-height: 1.05;
+      margin: 0;
+      color: #ffd1dc;
+      text-shadow: 0 0 18px rgba(255, 67, 112, .48), 0 0 48px rgba(211, 16, 65, .34);
+    }
+    .dedication { color: #f7b7c8; font-size: clamp(1.05rem, 3vw, 1.35rem); margin: 22px 0 42px; letter-spacing: .04em; }
+    .ornament { color: var(--pink); font-size: 1.3rem; letter-spacing: .8em; margin: 0 0 24px .8em; opacity: .85; }
+    .nav-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    button {
+      appearance: none;
+      border: 1px solid rgba(255, 167, 190, .58);
+      color: #fff4f6;
+      background: linear-gradient(135deg, #a90f38, #5b0a23);
+      border-radius: 999px;
+      padding: 16px 31px;
+      min-width: 175px;
+      font: 600 1rem Georgia, serif;
+      letter-spacing: .04em;
+      cursor: pointer;
+      box-shadow: 0 8px 28px rgba(165, 12, 54, .28), inset 0 1px 0 rgba(255,255,255,.16);
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+    }
+    button:hover, button:focus-visible { transform: translateY(-3px); box-shadow: 0 12px 34px rgba(237, 34, 86, .4); outline: none; }
+    button:active { transform: translateY(0) scale(.98); }
+    .back-row { width: min(900px, 100%); margin: 0 auto 24px; }
+    .back-button { min-width: 0; padding: 11px 20px; font-size: .9rem; background: rgba(91, 10, 35, .72); }
+    .section-heading { text-align: center; margin: 12px auto 34px; }
+    .section-heading h2 {
+      margin: 0;
+      color: #ffd0dc;
+      font-size: clamp(2.7rem, 8vw, 4.7rem);
+      line-height: 1.12;
+      text-shadow: 0 0 24px rgba(255, 65, 110, .35);
+    }
+    .section-heading p { color: #d98da2; letter-spacing: .2em; text-transform: uppercase; font-size: .7rem; margin-top: 15px; }
+    .letter {
+      width: min(790px, 100%);
+      margin: 0 auto;
+      padding: clamp(27px, 6vw, 62px);
+      color: var(--ink);
+      background:
+        linear-gradient(rgba(255,255,255,.44), rgba(255,255,255,.44)),
+        repeating-linear-gradient(0deg, #f8eee7 0, #f8eee7 31px, #eadbd3 32px);
+      border: 1px solid #e8c9c4;
+      border-radius: 4px;
+      box-shadow: 0 18px 65px rgba(0,0,0,.4), 0 0 32px rgba(189, 29, 72, .12);
+      position: relative;
+    }
+    .letter::before, .letter::after { content: "✦"; position: absolute; color: #c47b89; font-size: 1.1rem; }
+    .letter::before { top: 17px; left: 19px; }
+    .letter::after { bottom: 17px; right: 19px; }
+    .letter p { font-size: clamp(1.02rem, 2.4vw, 1.13rem); line-height: 1.95; margin: 0 0 1.25em; }
+    .letter .signature { text-align: right; font-style: italic; margin: 2.1em 0 0; color: #8b2947; }
+    .poem-wrap { width: min(820px, 100%); margin: 0 auto; }
+    .poem {
+      white-space: pre-line;
+      text-align: center;
+      color: #ffe4eb;
+      font-size: clamp(1.02rem, 2.4vw, 1.2rem);
+      line-height: 1.9;
+      padding: 30px clamp(8px, 4vw, 30px);
+      text-shadow: 0 2px 16px rgba(255, 58, 103, .12);
+    }
+    .poem-title {
+      text-align: center;
+      font-family: "Segoe Script", "Brush Script MT", cursive;
+      font-size: clamp(2.5rem, 7vw, 4.2rem);
+      font-weight: 500;
+      color: #ffb6ca;
+      margin: 0 0 22px;
+      text-shadow: 0 0 22px rgba(255, 66, 111, .36);
+    }
+    .poem p { margin: 0 0 1.45em; }
+    .ending {
+      text-align: center;
+      padding: 82px 18px 58px;
+      margin: 20px auto 0;
+      width: min(850px, 100%);
+      border-top: 1px solid rgba(255, 133, 164, .2);
+    }
+    .ending h2 {
+      color: #ffc3d2;
+      font: 500 clamp(2.5rem, 7vw, 4.5rem)/1.2 "Segoe Script", "Brush Script MT", cursive;
+      margin: 0 0 20px;
+      text-shadow: 0 0 25px rgba(255, 58, 104, .35);
+    }
+    .heart {
+      display: inline-block;
+      color: #ed174b;
+      font-family: Georgia, serif;
+      font-size: clamp(7rem, 25vw, 12rem);
+      line-height: 1.25;
+      filter: drop-shadow(0 0 13px rgba(255, 16, 72, .75)) drop-shadow(0 0 36px rgba(220, 14, 63, .42));
+      transform-origin: center;
+      animation: heartbeat 1.35s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      12% { transform: scale(1.12); }
+      24% { transform: scale(1); }
+      36% { transform: scale(1.17); }
+      52% { transform: scale(1); }
+    }
+    .for-you { color: #ffc0d0; font: 500 clamp(1.5rem, 4vw, 2rem) "Segoe Script", "Brush Script MT", cursive; margin: 8px 0 28px; }
+    .signature-line { color: #d98da2; font-size: .76rem; letter-spacing: .25em; }
+    .floating { position: fixed; z-index: 0; color: rgba(255, 115, 151, .2); pointer-events: none; animation: drift 9s ease-in-out infinite; }
+    .floating.one { top: 17%; left: 8%; font-size: 1.2rem; }
+    .floating.two { top: 68%; right: 9%; font-size: 1.5rem; animation-delay: -3s; }
+    .floating.three { top: 42%; right: 17%; font-size: .8rem; animation-delay: -5s; }
+    @keyframes drift { 0%,100% { transform: translateY(0) rotate(0); opacity: .35; } 50% { transform: translateY(-17px) rotate(12deg); opacity: .8; } }
+    @media (max-width: 520px) {
+      .screen { padding: 18px 14px 48px; }
+      .nav-buttons { flex-direction: column; align-items: center; }
+      .nav-buttons button { width: min(290px, 100%); }
+      .letter { padding: 34px 23px; }
+      .letter p { line-height: 1.8; }
+      .poem { padding-left: 0; padding-right: 0; line-height: 1.8; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <span class="floating one" aria-hidden="true">✧</span>
+  <span class="floating two" aria-hidden="true">♡</span>
+  <span class="floating three" aria-hidden="true">✦</span>
+
+  <main>
+    <section id="home" class="screen active cover" aria-label="Portada">
+      <div class="cover-inner">
+        <div class="ornament" aria-hidden="true">✧ ♡ ✧</div>
+        <div class="eyebrow">Una pequeña dedicatoria</div>
+        <h1>Para Natasha</h1>
+        <p class="dedication">Con todo mi cariño, de Ray</p>
+        <nav class="nav-buttons" aria-label="Navegación principal">
+          <button type="button" data-go="letter">La carta</button>
+          <button type="button" data-go="poems">Los poemas</button>
+        </nav>
+      </div>
+    </section>
+
+    <section id="letter" class="screen" aria-label="La carta">
+      <div class="back-row"><button type="button" class="back-button" data-go="home">← Volver a la portada</button></div>
+      <header class="section-heading">
+        <h2 class="script">La carta</h2>
+        <p>Unas palabras para ti</p>
+      </header>
+      <article class="letter">
+        <p>Natasha, te amo, eres la mejor del mundo, nunca lo olvides. Sé que hoy no es el día que más quieres que te dé cosas porque estás triste, pero de verdad quiero que no llores y que estés feliz, mi amor.</p>
+
+        <p>Eres una chica fantástica y te amo con locura. Todo saldrá bien, no sobrepienses, que al final saldrás y podremos hablar y escuchar tu voz de chica hermosa.</p>
+
+        <p>Últimamente tengo más tiempo libre, así que, cuando no sobrepienso o estoy ocupado, pues me dedico a escribirte cartas y a estar contigo. A veces no sé, siento que te alejas y me da algo de pena porque te amo y para mí eres todo. Cuando no estoy contigo pienso en estar contigo, al no llenarme nada como lo haces tú, pero supongo que es porque estás preocupada y espero que te despreocupes y hacerte más feliz.</p>
+
+        <p>Ayer vi la Luna y, cuando vi las nubes que se ponían a sus lados y la cubrían, soñé en estar contigo abrazándote y cubriéndote yo con mis brazos. Eres para mí mi cielo, mi Luna y mi mundo.</p>
+
+        <p>Te voy a regalar un collar cuando nos veamos, como el que tanto te gustaba, y te voy a dar otro para que veas que, aparte de lo que quieres, me acuerdo de ti y te doy más cosas porque simplemente te amo. Eres una chica que ha sufrido y lo entiendo, pero, amor, quiero que sigas aquí y que sepas que no tienes que afrontar las cosas sola. Te apoyaré en lo que pueda.</p>
+
+        <p>Entre otras cosas que me encantan, debo decir que tu cara es hermosa. Tus labios quiero besarlos y, aunque me dijeras que te los muerdas, da igual, muérdeme a mí, devórame o como quieras, porque soy tuyo, mi amor. Tus ojos y tu pelo, ya sé que siempre hablo de lo mismo, pero es que es eso, es lo mejor del mundo y no se iguala nada a eso. Quiero peinarte y tocarte el pelo y tirarte de él...</p>
+
+        <p>Y todo, y esos ojos me va a encantar verlos. Ojalá se me queden mirando como yo los miro, porque te prometo que tus ojos son como unos luceros y yo soy un barco que, sin verlos, va a la deriva, estoy perdido y acabo estrellándome. Y, de la misma forma que morirían los tripulantes del Titanic, yo muero si no estás.</p>
+
+        <p>Me he imaginado de todo contigo, lo último, besarte, y repito que eres perfecta. Pero en cada imaginación lo común eres tú, porque no quiero una novia ni una chica ni nadie. Aunque se pusieran todas las demás mujeres, te escogería y no te preocupes, que no me iré porque soy solo tuyo.</p>
+
+        <p class="signature">Firma: Ray ♡</p>
+      </article>
+    </section>
+
+    <section id="poems" class="screen" aria-label="Los poemas">
+      <div class="back-row"><button type="button" class="back-button" data-go="home">← Volver a la portada</button></div>
+      <header class="section-heading">
+        <h2 class="script">Los poemas</h2>
+        <p>Escrito desde el corazón</p>
+      </header>
+      <article class="poem-wrap">
+        <h3 class="poem-title">Por ti, Natasha</h3>
+        <div class="poem">
+          <p>Si alguna vez estoy en la guerra,
+antes una foto tuya tendré impresa,
+y si perezco y alguien me entierra,
+que antes vea tu cara llena de belleza.</p>
+
+          <p>Y si me tienen que matar, que lo hagan,
+que yo sin estar contigo ya estoy muerto;
+porque estar sin ti es perderme, estar tuerto,
+como solo saben de ello los que aman.</p>
+
+          <p>Aunque me tiren al suelo y rompan los huesos,
+me verás arrastrándome hacia ti de nuevo.
+Aunque me duela la cara y más no pueda,
+por ti voy hasta en un barquito de vela.</p>
+
+          <p>Si diez veces me tiran, diez veces me levanto,
+porque por ver tu cara linda es que yo tanto aguanto.
+Y si incluso fuera en persona observarte,
+que se preparen, porque ni todos podrán pararme.</p>
+
+          <p>No sé si es peor la ceguera o perderte,
+porque un ciego no echa de menos nada,
+pero una vez que te he conocido he descubierto la belleza,
+y si te vas, es como si me pidieran arrancarme de la cabeza
+un amor que me tiene la mente alocada.</p>
+
+          <p>Eres una preciosura y sin ti no valgo nada.</p>
+
+          <p>Peor que perder mi dinero, mi libertad
+o que ser apalizado, y de hecho lo otro lo prefiero,
+porque de nada sirve mi dinero
+si no lo gasto a tu lado.
+Y la libertad yo no la quiero
+si no estoy junto a ti como buen enamorado.</p>
+
+          <p>Pese a todo, si cuando llegase destrozado te encuentro,
+todo merecerá la pena,
+porque por ti cumplo cualquier condena.
+Porque por ti, Natasha, hago lo que sea,
+pues tú mi corazón atrapaste
+y contigo se quedará hasta que yo muera.</p>
+
+          <p>Si por tan solo un beso yo pudiera pagar,
+que se preparen los comerciantes,
+que todo les iría a quitar.
+Que hasta el último reloj iría a sustraer
+para darte un beso, mi amor,
+para darte un poco y para tu rostro bello ver.</p>
+
+          <p>Que si en vez de un beso es una vida,
+vendo mi alma al diablo y no te engaño,
+porque mi vida entera solo está hecha
+para pasar contigo mis años.</p>
+
+          <p>Que nada sirve una vida sin ti, una vida perdida una vida asquerosa,
+pero cuando te veo me iluminas porque eres más linda que una rosa,
+mi chiquilla, mi Natasha, mi preciosa.</p>
+
+          <p>Te amo mucho princesa</p>
+
+          <p>Ray</p>
+        </div>
+      </article>
+
+      <section class="ending" aria-label="Dedicatoria final">
+        <h2>Y al final, siempre tú</h2>
+        <div class="heart" role="img" aria-label="Corazón rojo latiendo">♥</div>
+        <p class="for-you">Para ti, mi Luna</p>
+        <p class="signature-line">CON TODO MI CARIÑO · RAY</p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      function showScreen(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        screens.forEach(section => {
+          const active = section === target;
+          section.classList.toggle('active', active);
+          section.setAttribute('aria-hidden', String(!active));
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (id === 'home') {
+          document.title = 'Para Natasha · De Ray';
+        } else {
+          document.title = (id === 'letter' ? 'La carta' : 'Los poemas') + ' · Para Natasha';
+        }
+      }
+      document.querySelectorAll('[data-go]').forEach(button => {
+        button.addEventListener('click', () => showScreen(button.dataset.go));
+      });
+      showScreen('home');
+    })();
+  </script>
+</body>
+</html>
